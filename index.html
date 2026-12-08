@@ -12,1036 +12,557 @@
 
   <style>
     :root {
-      --bg: #f2f6ff;
-      --ink: #10294f;
-      --ink-soft: #2f4972;
-      --surface: #ffffff;
-      --surface-2: #f4f8ff;
+      --navy: #0f2648;
+      --navy-2: #173a6b;
+      --ink: #14233d;
+      --ink-soft: #4a5b78;
+      --paper: #ffffff;
+      --cream: #f6f3ee;
+      --line: #e2e6ee;
       --accent: #b03235;
-      --accent-dark: #871f24;
-      --gold: #2b5eaf;
-      --line: #d3dff3;
-      --hero-shadow: rgba(5, 16, 38, 0.48);
-      --radius: 14px;
-      --radius-sm: 10px;
-      --max: 1260px;
-      --lift: 0 10px 22px rgba(24, 52, 97, 0.1);
-      --ease: 260ms cubic-bezier(.22, .61, .36, 1);
+      --accent-dark: #8a2226;
+      --max: 1200px;
+      --ease: 240ms cubic-bezier(.22, .61, .36, 1);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
       color: var(--ink);
-      background:
-        radial-gradient(circle at 90% -10%, #d9e7fb 0%, rgba(217, 231, 251, 0) 38%),
-        radial-gradient(circle at -5% 45%, #eaf2ff 0%, rgba(234, 242, 255, 0) 30%),
-        var(--bg);
+      background: var(--paper);
       line-height: 1.7;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    a { color: inherit; text-decoration: none; }
+
+    .container { width: min(100% - 2.4rem, var(--max)); margin: 0 auto; }
+
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
 
-    .container {
-      width: min(100% - 2.4rem, var(--max));
-      margin: 0 auto;
-    }
+    .hidden { display: none !important; }
 
+    /* ---------- Header ---------- */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(12px);
-      background: linear-gradient(90deg, rgba(8, 28, 61, 0.9), rgba(16, 42, 85, 0.9));
+      position: sticky; top: 0; z-index: 1000;
+      background: var(--navy);
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
     }
 
     .nav-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 76px;
-      gap: 1rem;
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 78px; gap: 1rem;
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      color: #fff;
-      min-width: 0;
-      padding: 0;
-      flex: 0 1 auto;
-      overflow: visible;
+      display: flex; align-items: center; flex: 0 1 auto; min-width: 0;
+      background: #fff; padding: 6px 14px; border-radius: 6px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
     }
 
     .brand-logo {
-      height: 66px;
-      width: auto;
-      max-width: clamp(220px, 30vw, 360px);
-      display: block;
-      object-fit: contain;
-      transform: none;
-      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.45)) saturate(1.08) contrast(1.05);
-    }
-
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+      height: 54px; width: auto; max-width: 100%;
+      display: block; object-fit: contain;
     }
 
     .menu-toggle {
       display: none;
-      border: 1px solid rgba(231, 239, 255, 0.56);
-      background: transparent;
-      color: #f0f6ff;
-      padding: 0.45rem 0.65rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: transparent; color: #fff;
+      padding: 0.45rem 0.8rem; border-radius: 6px;
+      font: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer;
     }
 
     .nav-links {
-      display: flex;
-      list-style: none;
-      gap: 1.1rem;
-      align-items: center;
-      flex-shrink: 0;
-      color: #eef5ff;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
+      display: flex; list-style: none; align-items: center; gap: 0.3rem;
+      color: #fff; font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 1.2px; text-transform: uppercase;
     }
 
-    .nav-links a:hover,
-    .nav-links button:hover {
-      color: #ffccd0;
+    .nav-links > li { position: relative; }
+
+    .nav-links > li > a,
+    .nav-links > li > button,
+    .nav-parent {
+      display: block; padding: 0.6rem 0.8rem; cursor: pointer;
+      border: 0; background: transparent; color: inherit;
+      font: inherit; letter-spacing: inherit; text-transform: inherit;
     }
 
-    .nav-links button {
-      border: 0;
-      background: transparent;
-      color: inherit;
-      font: inherit;
-      text-transform: inherit;
-      letter-spacing: inherit;
-      cursor: pointer;
+    .nav-parent::after { content: " \25BE"; font-size: 0.7rem; opacity: 0.8; }
+
+    .nav-links > li > a:hover,
+    .nav-links > li > button:hover,
+    .nav-parent:hover { color: #ffc9cc; }
+
+    .dropdown {
+      list-style: none; position: absolute; top: 100%; left: 0;
+      min-width: 230px; background: #fff; color: var(--ink);
+      border-top: 3px solid var(--accent);
+      box-shadow: 0 14px 30px rgba(10, 25, 50, 0.22);
+      padding: 0.4rem 0;
+      opacity: 0; visibility: hidden; transform: translateY(6px);
+      transition: opacity var(--ease), transform var(--ease), visibility var(--ease);
+      text-transform: none; letter-spacing: 0.2px; font-weight: 600; font-size: 0.92rem;
     }
+
+    .dropdown-right { left: auto; right: 0; }
+
+    .has-dropdown:hover .dropdown,
+    .has-dropdown:focus-within .dropdown {
+      opacity: 1; visibility: visible; transform: translateY(0);
+    }
+
+    .dropdown a,
+    .dropdown button {
+      display: block; width: 100%; text-align: left;
+      padding: 0.55rem 1.1rem; border: 0; background: transparent;
+      font: inherit; color: inherit; cursor: pointer;
+    }
+
+    .dropdown a:hover,
+    .dropdown button:hover { background: var(--cream); color: var(--accent); }
 
     .btn-live {
-      background: linear-gradient(135deg, #c63f42, #a1262b);
-      color: #fff;
-      padding: 0.55rem 0.9rem;
-      border-radius: 999px;
-      transition: transform var(--ease), box-shadow var(--ease);
-      box-shadow: 0 8px 18px rgba(176, 50, 53, 0.36);
+      display: inline-flex !important; align-items: center; gap: 0.45rem;
+      background: var(--accent); color: #fff;
+      padding: 0.5rem 1rem !important; border-radius: 4px; margin-left: 0.4rem;
     }
 
-    .btn-live:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(176, 50, 53, 0.42);
-      color: #fff;
+    .btn-live::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff;
+      animation: livePulse 1.4s ease-in-out infinite;
     }
 
+    .btn-live:hover { background: var(--accent-dark); color: #fff !important; }
+
+    @keyframes livePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 2px solid transparent; cursor: pointer;
+      padding: 0.85rem 1.7rem; border-radius: 4px;
+      font: inherit; font-weight: 800; font-size: 0.8rem;
+      text-transform: uppercase; letter-spacing: 1.5px;
+      transition: background var(--ease), color var(--ease), border-color var(--ease), transform var(--ease);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-soft { border-color: rgba(255, 255, 255, 0.85); color: #fff; background: transparent; }
+    .btn-soft:hover { background: #fff; color: var(--navy); }
+    .btn-dark { border-color: var(--navy); color: var(--navy); background: transparent; }
+    .btn-dark:hover { background: var(--navy); color: #fff; }
+
+    /* ---------- Hero ---------- */
     .hero {
-      position: relative;
-      min-height: 82vh;
-      display: grid;
-      align-items: end;
-      color: #fffdf8;
-      overflow: hidden;
-      border-bottom: 2px solid #1e447f;
-      background: #0e254d;
+      position: relative; min-height: 88vh;
+      display: grid; place-items: center; text-align: center;
+      color: #fff; overflow: hidden; background: var(--navy);
     }
 
     .hero-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 0;
     }
 
     .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(110deg, rgba(9, 24, 56, 0.54), rgba(16, 36, 74, 0.24) 42%, rgba(117, 24, 29, 0.34));
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: rgba(8, 18, 36, 0.55);
     }
 
-    @keyframes heroSettle {
-      from { transform: scale(1.08); }
-      to { transform: scale(1.03); }
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      padding: 7.2rem 0 4.6rem;
-      max-width: 780px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      border: 1px solid rgba(211, 226, 255, 0.78);
-      padding: 0.3rem 0.7rem;
-      border-radius: 999px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.6px;
-      font-size: 0.72rem;
-      margin-bottom: 1rem;
-      color: #e8f1ff;
-      background: rgba(12, 33, 70, 0.38);
-    }
+    .hero-content { position: relative; z-index: 2; padding: 6rem 0; max-width: 880px; }
 
     .hero h1 {
-      font-family: "Fraunces", serif;
-      font-size: clamp(1.85rem, 5.2vw, 3.8rem);
-      line-height: 1.08;
-      max-width: 13ch;
-      text-shadow: 0 4px 18px var(--hero-shadow);
-      margin-bottom: 1rem;
+      font-family: "Fraunces", serif; font-weight: 800;
+      font-size: clamp(2.2rem, 6vw, 4.6rem); line-height: 1.08;
+      margin-bottom: 1.4rem; text-shadow: 0 4px 22px rgba(0, 0, 0, 0.4);
     }
+
+    .hero h1 span { display: block; }
 
     .hero p {
-      max-width: 62ch;
-      color: #e8f0ff;
-      font-size: clamp(0.98rem, 1.8vw, 1.1rem);
-      margin-bottom: 1.7rem;
+      max-width: 60ch; margin: 0 auto 2rem;
+      font-size: clamp(1rem, 1.8vw, 1.15rem); color: #eef2f8;
     }
 
-    .hero-actions {
-      display: flex;
-      gap: 0.8rem;
-      flex-wrap: wrap;
+    .hero-actions { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ---------- Sections ---------- */
+    .section { padding: 5rem 0; }
+    .section-cream { background: var(--cream); }
+    .section-navy { background: var(--navy); color: #fff; }
+
+    .kicker {
+      display: block; text-align: center; color: var(--accent);
+      font-weight: 800; font-size: 0.78rem; letter-spacing: 2.5px;
+      text-transform: uppercase; margin-bottom: 0.5rem;
     }
 
-    .btn {
-      border: 0;
-      cursor: pointer;
-      padding: 0.8rem 1.2rem;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      transition: transform var(--ease), box-shadow var(--ease), background var(--ease);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #fff;
-      box-shadow: 0 10px 22px rgba(176, 50, 53, 0.34);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(142, 49, 27, 0.4);
-    }
-
-    .btn-soft {
-      border: 1px solid rgba(220, 234, 255, 0.65);
-      background: rgba(211, 227, 255, 0.12);
-      color: #f3f8ff;
-    }
-
-    .btn-soft:hover {
-      transform: translateY(-2px);
-      background: rgba(211, 227, 255, 0.22);
-    }
-
-    .stats-band {
-      background: linear-gradient(90deg, #123062, #1e4b8f);
-      border-bottom: 1px solid rgba(233, 241, 255, 0.2);
-      color: #eaf2ff;
-    }
-
-    .stats-grid {
-      display: grid;
-      gap: 1rem;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      padding: 1rem 0;
-    }
-
-    .stat {
-      padding: 0.65rem 0.75rem;
-      border-right: 1px solid rgba(234, 243, 255, 0.24);
-    }
-
-    .stat:last-child {
-      border-right: none;
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 0.8rem;
-      letter-spacing: 1.3px;
-      text-transform: uppercase;
-      color: #ffcccc;
-      margin-bottom: 0.3rem;
-    }
-
-    .stat span {
-      font-size: 0.9rem;
-      color: #eef5ff;
-    }
-
-    .action-ribbon {
-      background: #e8f0ff;
-      border-bottom: 1px solid var(--line);
-      padding: 1rem 0;
-    }
-
-    .ribbon-links {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.7rem;
-    }
-
-    .ribbon-links a,
-    .ribbon-links button {
-      padding: 0.75rem 0.85rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid #c4d6f2;
-      background: #f8fbff;
-      text-align: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: #224071;
-      transition: transform var(--ease), background var(--ease), color var(--ease), border-color var(--ease);
-      cursor: pointer;
-    }
-
-    .ribbon-links a:hover,
-    .ribbon-links button:hover {
-      transform: translateY(-2px);
-      background: #fff;
-      border-color: #89a8da;
-      color: #173365;
-    }
-
-    .section {
-      padding: 4rem 0;
-    }
+    .section-navy .kicker { color: #ffb3b6; }
 
     .section-title {
-      font-family: "Fraunces", serif;
-      font-size: clamp(1.7rem, 4vw, 2.8rem);
-      line-height: 1.05;
-      margin-bottom: 0.55rem;
-      color: #16396a;
+      font-family: "Fraunces", serif; font-weight: 700; text-align: center;
+      font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.1; margin-bottom: 0.8rem;
     }
 
     .section-copy {
-      color: #3b5682;
-      max-width: 66ch;
-      margin-bottom: 1.7rem;
+      text-align: center; color: var(--ink-soft);
+      max-width: 62ch; margin: 0 auto 2.8rem;
     }
 
-    .cards-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
+    .section-navy .section-copy { color: #d5deeb; }
+
+    .center { text-align: center; margin-top: 2.4rem; }
+
+    /* ---------- Service times ---------- */
+    .times-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--lift);
-      padding: 1.15rem;
+    .times-col { padding: 2rem 1.6rem; text-align: center; border-right: 1px solid var(--line); }
+    .times-col:last-child { border-right: 0; }
+
+    .times-col h3 {
+      font-family: "Fraunces", serif; font-size: 1.5rem;
+      color: var(--navy); margin-bottom: 1.2rem;
     }
 
-    .card h3 {
+    .time-row { padding: 0.6rem 0; }
+
+    .time-row strong {
+      display: block; font-size: 1.15rem; color: var(--accent); letter-spacing: 0.5px;
+    }
+
+    .time-row span { color: var(--ink-soft); font-weight: 600; }
+
+    /* ---------- Event cards ---------- */
+    .cards-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; }
+
+    .event-card {
+      background: #fff; border-radius: 6px; overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 38, 72, 0.1);
+      display: flex; flex-direction: column;
+      transition: transform var(--ease), box-shadow var(--ease);
+    }
+
+    .event-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(15, 38, 72, 0.16); }
+
+    .event-card-top {
+      background: var(--navy-2); color: #fff; padding: 1.4rem 1.2rem;
       font-family: "Fraunces", serif;
-      font-size: 1.2rem;
-      margin-bottom: 0.75rem;
-      color: #1e3026;
     }
 
-    .agenda-item {
-      padding: 0.65rem 0;
-      border-bottom: 1px dashed #d0def2;
+    .event-card-top small {
+      display: block; font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; color: #ffb3b6; margin-bottom: 0.3rem;
     }
 
-    .agenda-item:last-child {
-      border-bottom: 0;
-      padding-bottom: 0;
+    .event-card-top h3 { font-size: 1.3rem; line-height: 1.2; }
+
+    .event-card-body { padding: 1.2rem; color: var(--ink-soft); font-size: 0.9rem; flex: 1; }
+    .event-card-body p + p { margin-top: 0.4rem; }
+    .event-card-body strong { color: var(--ink); }
+
+    .feature-banner {
+      margin-top: 2.2rem; border-radius: 6px; overflow: hidden;
+      background: linear-gradient(120deg, var(--accent-dark), var(--accent));
+      color: #fff; display: grid; grid-template-columns: auto 1fr auto;
+      align-items: center; gap: 1.6rem; padding: 1.8rem 2rem;
     }
 
-    .agenda-item strong {
-      display: block;
-      color: #203d67;
-      font-size: 0.9rem;
+    .feature-date {
+      font-family: "Fraunces", serif; text-align: center; line-height: 1;
+      border-right: 1px solid rgba(255, 255, 255, 0.4); padding-right: 1.6rem;
     }
 
-    .agenda-item span {
-      color: #4d6489;
-      font-size: 0.85rem;
+    .feature-date strong { display: block; font-size: 2.4rem; }
+    .feature-date span { font-size: 0.85rem; letter-spacing: 3px; font-weight: 700; }
+    .feature-banner h3 { font-family: "Fraunces", serif; font-size: 1.6rem; line-height: 1.2; }
+    .feature-banner p { color: #ffe6e7; font-size: 0.95rem; }
+
+    /* ---------- Prayer ---------- */
+    .prayer-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+
+    .prayer-wrap .section-title,
+    .prayer-wrap .kicker,
+    .prayer-wrap .section-copy { text-align: left; margin-left: 0; }
+
+    .prayer-wrap .section-copy { margin-bottom: 1.8rem; }
+
+    .prayer-times { display: grid; gap: 1rem; }
+
+    .prayer-time {
+      border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 6px;
+      padding: 1.4rem 1.6rem; background: rgba(255, 255, 255, 0.05);
     }
 
-    .two-col {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 1rem;
-      align-items: start;
+    .prayer-time small {
+      display: block; color: #ffb3b6; font-weight: 800; font-size: 0.72rem;
+      letter-spacing: 2px; text-transform: uppercase;
     }
 
-    .map-frame {
-      width: 100%;
-      height: clamp(240px, 38vw, 320px);
-      border: 1px solid #c9d9f2;
-      border-radius: 12px;
-      margin: 0.9rem 0;
+    .prayer-time strong { display: block; font-family: "Fraunces", serif; font-size: 1.4rem; }
+    .prayer-time span { color: #d5deeb; }
+
+    /* ---------- Streaming ---------- */
+    .stream-box {
+      max-width: 820px; margin: 0 auto; text-align: center;
+      border: 1px solid var(--line); border-radius: 6px;
+      padding: 3rem 2rem; background: #fff;
+      box-shadow: 0 8px 24px rgba(15, 38, 72, 0.08);
     }
 
-    .reviews {
-      display: grid;
-      gap: 0.8rem;
+    .stream-box .section-copy { margin-bottom: 2rem; }
+
+    /* ---------- Address band ---------- */
+    .address-band {
+      background: var(--accent); color: #fff; text-align: center; padding: 2.4rem 0;
     }
+
+    .address-band small {
+      display: block; font-weight: 800; font-size: 0.75rem;
+      letter-spacing: 2.5px; text-transform: uppercase; opacity: 0.85;
+    }
+
+    .address-band p { font-family: "Fraunces", serif; font-size: clamp(1.2rem, 2.4vw, 1.7rem); line-height: 1.35; }
+
+    .visit-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: stretch; }
+
+    .map-frame { width: 100%; height: 100%; min-height: 340px; border: 0; border-radius: 6px; }
+
+    .reviews { display: grid; gap: 1rem; }
 
     .review {
-      background: #f7faff;
-      border: 1px solid #cadbf3;
-      border-left: 4px solid #2f5ca8;
-      border-radius: 10px;
-      padding: 0.85rem 0.95rem;
+      background: #fff; border-left: 4px solid var(--accent); border-radius: 4px;
+      padding: 1rem 1.2rem; box-shadow: 0 6px 18px rgba(15, 38, 72, 0.07);
     }
 
-    .review p {
-      color: #314f79;
-      font-size: 0.89rem;
-      font-style: italic;
-      margin-bottom: 0.4rem;
+    .review p { font-style: italic; color: var(--ink-soft); font-size: 0.93rem; margin-bottom: 0.3rem; }
+    .review span { font-weight: 700; font-size: 0.82rem; color: var(--navy); }
+
+    .visit-side h3 { font-family: "Fraunces", serif; font-size: 1.5rem; color: var(--navy); margin-bottom: 1rem; }
+    .visit-side .btn { margin-top: 1.2rem; width: 100%; }
+
+    /* ---------- Tiles ---------- */
+    .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+
+    .tile {
+      display: flex; flex-direction: column; justify-content: flex-end;
+      min-height: 220px; padding: 1.8rem; text-align: left;
+      border: 0; cursor: pointer; font: inherit; color: #fff;
+      background: var(--navy-2); position: relative; overflow: hidden;
+      transition: background var(--ease);
     }
 
-    .review span {
-      font-size: 0.8rem;
-      color: #1e3f6f;
-      font-weight: 700;
+    .tile:nth-child(2) { background: var(--navy); }
+    .tile:nth-child(3) { background: #23497f; }
+    .tile:nth-child(4) { background: #0b1d38; }
+
+    .tile:hover { background: var(--accent); }
+
+    .tile small {
+      font-weight: 800; font-size: 0.72rem; letter-spacing: 2px;
+      text-transform: uppercase; color: #ffb3b6; margin-bottom: 0.3rem;
     }
 
-    .media-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.9rem;
+    .tile:hover small { color: #fff; }
+    .tile h3 { font-family: "Fraunces", serif; font-size: 1.5rem; line-height: 1.2; }
+    .tile span { margin-top: 0.8rem; font-size: 0.8rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+
+    /* ---------- Footer ---------- */
+    .footer { background: #091a33; color: #c9d3e3; padding: 3.5rem 0 2rem; }
+
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
+
+    .footer h3 { font-family: "Fraunces", serif; color: #fff; font-size: 1.3rem; margin-bottom: 0.6rem; }
+
+    .footer h4 {
+      color: #fff; font-size: 0.78rem; letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 0.7rem;
     }
 
-    .media-link {
-      display: block;
-      background: #f8fbff;
-      border: 1px solid #c6d9f4;
-      border-radius: 12px;
-      padding: 1rem;
-      min-height: 120px;
-      transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
-      box-shadow: 0 8px 18px rgba(24, 52, 97, 0.08);
+    .footer p, .footer li { font-size: 0.9rem; }
+    .footer ul { list-style: none; display: grid; gap: 0.3rem; }
+    .footer ul a:hover, .footer ul button:hover { color: #fff; }
+
+    .footer ul button {
+      border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; text-align: left;
     }
 
-    .media-link:hover {
-      transform: translateY(-3px);
-      border-color: #7f9fce;
-      box-shadow: 0 16px 30px rgba(24, 52, 97, 0.14);
-    }
-
-    .media-link h4 {
-      font-family: "Fraunces", serif;
-      margin-bottom: 0.35rem;
-      font-size: 1.08rem;
-      color: #1d2f25;
-    }
-
-    .media-link p {
-      color: #445649;
-      font-size: 0.84rem;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1.1rem;
-      margin-top: 0.65rem;
-    }
-
-    .gallery-item {
-      background: radial-gradient(circle at 20% 18%, #fefefe 0%, #eef5ff 52%, #e7f1ff 100%);
-      border: 1px solid #bdd2f2;
-      border-radius: 18px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 10px 24px rgba(20, 53, 96, 0.14);
-      transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
-    }
-
-    .gallery-item:hover {
-      transform: translateY(-4px);
-      border-color: #7fa3d8;
-      box-shadow: 0 18px 34px rgba(20, 53, 96, 0.2);
-    }
-
-    .gallery-media {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: linear-gradient(145deg, #d4e4ff, #b8cff2);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .gallery-media::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0 0;
-      height: 45%;
-      background: linear-gradient(180deg, rgba(13, 39, 76, 0), rgba(13, 39, 76, 0.34));
-      pointer-events: none;
-    }
-
-    .gallery-media img,
-    .gallery-media video,
-    .gallery-media iframe {
-      width: 100%;
-      height: 100%;
-      display: block;
-      border: 0;
-    }
-
-    .gallery-media img,
-    .gallery-media video {
-      object-fit: cover;
-    }
-
-    .gallery-meta {
-      padding: 0.75rem 0.85rem 0.85rem;
-      display: grid;
-      gap: 0.5rem;
-    }
-
-    .gallery-meta p {
-      font-size: 0.84rem;
-      color: #1f3558;
-      font-weight: 600;
-      line-height: 1.35;
-      margin: 0;
-    }
-
-    .gallery-open-link {
-      font-size: 0.73rem;
-      color: #24589f;
-      font-weight: 700;
-      letter-spacing: 0.55px;
-      text-transform: uppercase;
-    }
-
-    .gallery-empty {
-      margin-top: 0.9rem;
-      border: 1px dashed #b7c9e5;
-      border-radius: 12px;
-      background: #f8fbff;
-      color: #3d516c;
-      padding: 0.95rem;
-      font-size: 0.88rem;
-    }
-
-    .gallery-admin-dock {
-      margin-top: 1.25rem;
-      border: 1px solid #b8cff1;
-      border-radius: 16px;
-      background: linear-gradient(160deg, #fafdff, #edf5ff);
-      padding: 0.95rem;
-      display: grid;
-      gap: 0.75rem;
-    }
-
-    .gallery-admin-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.9rem;
-      flex-wrap: wrap;
-    }
-
-    .gallery-admin-head h4 {
-      font-size: 0.92rem;
-      color: #173762;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-    }
-
-    .gallery-admin-toggle {
-      border: 1px solid #7fa2d6;
-      background: #fff;
-      color: #1f4f99;
-      border-radius: 10px;
-      font-size: 0.74rem;
-      padding: 0.45rem 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      cursor: pointer;
-      transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
-    }
-
-    .gallery-admin-toggle:hover {
-      transform: translateY(-1px);
-      border-color: #5e89c8;
-      box-shadow: 0 8px 16px rgba(31, 79, 153, 0.16);
-    }
-
-    .gallery-manage-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px dashed #b8cff1;
-      padding-top: 0.6rem;
-      gap: 0.5rem;
-      margin-top: 0.1rem;
-    }
-
-    .gallery-admin-form {
-      display: grid;
-      gap: 0.62rem;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .gallery-admin-form .full {
-      grid-column: 1 / -1;
-    }
-
-    .gallery-admin-form input,
-    .gallery-admin-form select {
-      width: 100%;
-      border: 1px solid #9ebbe3;
-      border-radius: 10px;
-      padding: 0.54rem 0.62rem;
-      font: inherit;
-      font-size: 0.82rem;
-      color: #213d66;
-      background: #fff;
-    }
-
-    .gallery-admin-actions {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      justify-content: flex-start;
-      flex-wrap: wrap;
-    }
-
-    .gallery-delete {
-      border: 1px solid #c9464a;
-      background: #fff;
-      color: #9e2f35;
-      border-radius: 8px;
-      font-size: 0.72rem;
-      padding: 0.34rem 0.46rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      width: fit-content;
-    }
-
-    .gallery-item-error {
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 0.7rem;
-      color: #5a6f90;
-      font-size: 0.78rem;
-      line-height: 1.35;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .online-hub {
-      padding-top: 0;
-    }
-
-    .online-card {
-      background: linear-gradient(130deg, #153668, #214987);
-      border: 1px solid #4d73af;
-      border-radius: 14px;
-      color: #f3e8cb;
-      box-shadow: 0 14px 30px rgba(14, 35, 71, 0.28);
-      padding: 1.3rem;
-    }
-
-    .online-card h3 {
-      font-family: "Fraunces", serif;
-      font-size: 1.6rem;
-      margin-bottom: 0.5rem;
-      color: #f6f9ff;
-    }
-
-    .online-card p {
-      color: #deebff;
-      max-width: 58ch;
-      margin-bottom: 1rem;
-      font-size: 0.9rem;
-    }
-
-    .online-actions {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .footer {
-      padding: 2.6rem 0;
-      background: #10294f;
-      color: #dce9ff;
-      border-top: 2px solid #214b88;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 1rem;
-      align-items: center;
-    }
-
-    .footer h3 {
-      font-family: "Fraunces", serif;
-      color: #f1e7ca;
-      margin-bottom: 0.35rem;
-    }
-
-    .footer p {
-      font-size: 0.88rem;
-      color: #d6ddd1;
-    }
-
-    .socials {
-      display: flex;
-      gap: 0.6rem;
-      justify-content: flex-start;
-      margin-top: 0.8rem;
-    }
+    .socials { display: flex; gap: 0.6rem; margin-top: 1rem; flex-wrap: wrap; }
 
     .socials a {
-      border: 1px solid #4e76b3;
-      color: #eef4ff;
-      border-radius: 999px;
-      padding: 0.35rem 0.7rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
+      border: 1px solid #3c5a88; border-radius: 4px; padding: 0.35rem 0.8rem;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #fff;
     }
 
-    .socials a:hover {
-      background: #1f4379;
+    .socials a:hover { background: var(--accent); border-color: var(--accent); }
+
+    .footer-bottom {
+      border-top: 1px solid #1f3558; margin-top: 2.5rem; padding-top: 1.4rem;
+      font-size: 0.82rem; text-align: center; color: #8e9bb3;
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 720ms var(--ease), transform 720ms var(--ease);
-    }
+    /* ---------- Reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
 
-    .reveal.in {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
+    /* ---------- Modals (unchanged behaviour) ---------- */
     .modal-overlay {
-      position: fixed;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      background: rgba(8, 12, 9, 0.72);
-      z-index: 1200;
-      padding: 1rem;
+      position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+      background: rgba(6, 12, 24, 0.72); z-index: 1200; padding: 1rem;
     }
 
-    .modal-overlay.open {
-      display: flex;
-      animation: fadeIn 200ms ease;
-    }
+    .modal-overlay.open { display: flex; animation: fadeIn 200ms ease; }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
     .modal {
-      width: min(920px, 100%);
-      max-height: 88vh;
-      overflow: hidden;
-      border-radius: 14px;
-      border: 1px solid #c9d9f2;
-      background: #ffffff;
-      box-shadow: 0 22px 40px rgba(12, 18, 13, 0.32);
-      transform: translateY(8px);
+      width: min(920px, 100%); max-height: 88vh; overflow: hidden;
+      border-radius: 8px; background: #fff;
+      box-shadow: 0 22px 40px rgba(0, 0, 0, 0.32);
       animation: modalLift 220ms ease forwards;
     }
 
-    @keyframes modalLift {
-      from { transform: translateY(14px); }
-      to { transform: translateY(0); }
-    }
+    @keyframes modalLift { from { transform: translateY(14px); } to { transform: translateY(0); } }
 
     .modal-head {
-      background: linear-gradient(90deg, #173665, #244f8e);
-      color: #fff9eb;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1rem 1.1rem;
+      background: var(--navy); color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; padding: 1rem 1.2rem; border-bottom: 3px solid var(--accent);
     }
 
-    .modal-head h2 {
-      font-family: "Fraunces", serif;
-      font-size: 1.25rem;
-    }
+    .modal-head h2 { font-family: "Fraunces", serif; font-size: 1.3rem; }
 
-    .close-modal {
-      border: 0;
-      background: transparent;
-      color: #fff4d5;
-      font-size: 1.8rem;
-      line-height: 1;
-      cursor: pointer;
-    }
+    .close-modal { border: 0; background: transparent; color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; }
 
-    .modal-body {
-      padding: 1rem;
-      overflow-y: auto;
-      max-height: calc(88vh - 64px);
-    }
+    .modal-body { padding: 1rem; overflow-y: auto; max-height: calc(88vh - 64px); }
 
-    .form-iframe {
-      width: 100%;
-      height: min(74vh, 620px);
-      border: 0;
-      border-radius: 10px;
-    }
+    .form-iframe { width: 100%; height: min(74vh, 620px); border: 0; border-radius: 6px; }
 
-    @media (max-width: 1120px) {
-      .nav-links {
-        gap: 0.75rem;
-        font-size: 0.78rem;
-      }
-
-      .brand-logo {
-        height: 60px;
-        max-width: clamp(200px, 28vw, 320px);
-      }
-    }
-
-    .event-list {
-      display: grid;
-      gap: 0.75rem;
-    }
+    .event-list { display: grid; gap: 0.75rem; }
 
     .event-item {
-      display: grid;
-      grid-template-columns: 72px 1fr;
-      gap: 0.7rem;
-      padding: 0.65rem;
-      border: 1px solid #cbdbf3;
-      border-radius: 10px;
-      background: #f7faff;
+      display: grid; grid-template-columns: 72px 1fr; gap: 0.8rem;
+      padding: 0.8rem; border: 1px solid var(--line); border-radius: 6px; background: #fafbfd;
     }
 
     .event-date {
-      background: linear-gradient(180deg, #bc4b2d, #9f3d23);
-      color: #fff;
-      border-radius: 8px;
-      text-align: center;
-      padding: 0.45rem 0.25rem;
-      align-self: start;
+      background: var(--accent); color: #fff; border-radius: 4px;
+      text-align: center; padding: 0.45rem 0.25rem; align-self: start;
     }
 
-    .event-date strong {
-      display: block;
-      font-size: 1rem;
-      line-height: 1.1;
+    .event-date strong { display: block; font-size: 1rem; line-height: 1.1; }
+    .event-date span { font-size: 0.69rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; }
+    .event-item h4 { color: var(--navy); margin-bottom: 0.25rem; font-size: 1rem; }
+    .event-item p { color: var(--ink-soft); font-size: 0.86rem; }
+
+    /* ---------- Gallery (unchanged behaviour) ---------- */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.1rem; margin-top: 0.65rem; }
+
+    .gallery-item {
+      background: #fafbfd; border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+      display: flex; flex-direction: column; box-shadow: 0 8px 20px rgba(15, 38, 72, 0.1);
+      transition: transform var(--ease), box-shadow var(--ease);
     }
 
-    .event-date span {
-      font-size: 0.69rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      font-weight: 700;
+    .gallery-item:hover { transform: translateY(-4px); box-shadow: 0 16px 30px rgba(15, 38, 72, 0.16); }
+
+    .gallery-media { width: 100%; aspect-ratio: 4 / 3; background: #dfe6f1; overflow: hidden; position: relative; }
+
+    .gallery-media img, .gallery-media video, .gallery-media iframe { width: 100%; height: 100%; display: block; border: 0; }
+    .gallery-media img, .gallery-media video { object-fit: cover; }
+
+    .gallery-meta { padding: 0.75rem 0.85rem 0.85rem; display: grid; gap: 0.5rem; }
+    .gallery-meta p { font-size: 0.86rem; color: var(--ink); font-weight: 600; line-height: 1.35; margin: 0; }
+
+    .gallery-open-link { font-size: 0.73rem; color: var(--accent); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+
+    .gallery-empty {
+      margin-top: 0.9rem; border: 1px dashed #c3cbd8; border-radius: 6px;
+      background: #fafbfd; color: var(--ink-soft); padding: 0.95rem; font-size: 0.88rem;
     }
 
-    .event-item h4 {
-      color: #1f3228;
-      margin-bottom: 0.25rem;
-      font-size: 0.97rem;
+    .google-photos { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+
+    .google-photos-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 1rem; flex-wrap: wrap;
     }
 
-    .event-item p {
-      color: #425349;
-      font-size: 0.84rem;
+    .google-photos-head h3 { font-family: "Fraunces", serif; font-size: 1.2rem; color: var(--navy); }
+    .google-photos-head a { font-size: 0.78rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.6px; }
+
+    .google-attrib { font-size: 0.75rem; color: var(--ink-soft); }
+    .google-attrib a { color: var(--accent); font-weight: 600; }
+
+    .google-credit { margin-top: 0.9rem; font-size: 0.75rem; color: var(--ink-soft); }
+
+    .gallery-item-error {
+      display: grid; place-items: center; text-align: center; padding: 0.7rem;
+      color: var(--ink-soft); font-size: 0.78rem; line-height: 1.35;
     }
 
-    @media (max-width: 980px) {
-      .cards-3,
-      .media-grid,
-      .ribbon-links,
-      .stats-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .two-col,
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1080px) {
+      .cards-4, .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links { font-size: 0.76rem; }
+      .nav-links > li > a, .nav-links > li > button, .nav-parent { padding: 0.6rem 0.55rem; }
     }
 
-    @media (max-width: 860px) {
-      .menu-toggle {
-        display: inline-flex;
-      }
+    @media (max-width: 920px) {
+      .menu-toggle { display: inline-flex; }
 
       .nav-links {
-        position: absolute;
-        top: 76px;
-        left: 0;
-        right: 0;
-        background: #102d58;
-        border-top: 1px solid rgba(221, 235, 255, 0.24);
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 0.8rem 1.1rem 1rem;
+        position: absolute; top: 78px; left: 0; right: 0;
+        background: var(--navy); display: none;
+        flex-direction: column; align-items: stretch;
+        padding: 0.6rem 1.2rem 1.2rem; max-height: calc(100vh - 78px); overflow-y: auto;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
       }
 
-      .brand-logo {
-        height: 52px;
-        max-width: 62vw;
+      .nav-links.open { display: flex; }
+      .nav-links > li { width: 100%; }
+
+      .nav-parent::after { content: ""; }
+      .nav-parent { color: #ffb3b6; padding-bottom: 0.2rem; }
+
+      .dropdown {
+        position: static; opacity: 1; visibility: visible; transform: none;
+        background: transparent; color: #fff; box-shadow: none; border: 0;
+        padding: 0 0 0.4rem 0.8rem; min-width: 0;
       }
 
-      .nav-links.open {
-        display: flex;
-      }
+      .dropdown a:hover, .dropdown button:hover { background: transparent; color: #ffc9cc; }
 
-      .nav-links li {
-        width: 100%;
-      }
+      .btn-live { margin: 0.6rem 0 0; justify-content: center; }
 
-      .nav-links a,
-      .nav-links button {
-        width: 100%;
-        display: block;
-        text-align: left;
-        padding: 0.6rem 0.2rem;
-      }
+      .times-grid, .prayer-wrap, .visit-grid, .footer-grid { grid-template-columns: 1fr; }
+      .times-col { border-right: 0; border-bottom: 1px solid var(--line); }
+      .times-col:last-child { border-bottom: 0; }
 
-      .hero {
-        min-height: 74vh;
-      }
+      .feature-banner { grid-template-columns: 1fr; text-align: center; }
+      .feature-date { border-right: 0; padding-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.4); padding-bottom: 1rem; }
 
-      .stats-grid,
-      .ribbon-links,
-      .cards-3,
-      .media-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .section {
-        padding: 3.2rem 0;
-      }
-
-      .gallery-admin-form {
-        grid-template-columns: 1fr;
-      }
-
-      .gallery-grid {
-        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-      }
-
-      .gallery-manage-row {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .gallery-manage-row .gallery-admin-toggle {
-        width: 100%;
-        text-align: center;
-      }
+      .brand { padding: 5px 10px; max-width: 68vw; }
+      .brand-logo { height: 44px; }
+      .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
     }
 
-    @media (min-width: 1180px) {
-      .hero {
-        min-height: 88vh;
-      }
-
-      .hero-content {
-        max-width: 900px;
-        padding: 8rem 0 5.4rem;
-      }
-
-      .hero p {
-        font-size: 1.08rem;
-      }
-
-      .stats-grid {
-        gap: 1.2rem;
-        padding: 1.25rem 0;
-      }
-
-      .ribbon-links {
-        gap: 0.9rem;
-      }
-
-      .cards-3 {
-        gap: 1.25rem;
-      }
-
-      .card {
-        padding: 1.35rem;
-      }
-
-      .media-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.1rem;
-      }
-
-      .media-link {
-        min-height: 156px;
-      }
-
-      .two-col {
-        grid-template-columns: 1fr 1fr;
-        gap: 1.3rem;
-      }
+    @media (max-width: 620px) {
+      .cards-4, .tiles { grid-template-columns: 1fr; }
+      .section { padding: 3.6rem 0; }
+      .hero { min-height: 78vh; }
+      .tile { min-height: 160px; }
     }
   </style>
 </head>
@@ -1058,201 +579,238 @@
 
       <ul class="nav-links" id="mainNav">
         <li><a href="#home">Home</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><button type="button" data-modal-open="eventsModal">Events</button></li>
-        <li><a href="#media">Media</a></li>
-        <li><a href="#visit">Visit</a></li>
-        <li><a class="btn-live" href="#online">Watch Online</a></li>
+        <li class="has-dropdown">
+          <span class="nav-parent" tabindex="0">Events</span>
+          <ul class="dropdown">
+            <li><a href="#events">Upcoming Events</a></li>
+            <li><button type="button" data-modal-open="eventsModal">December 2026 Calendar</button></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <span class="nav-parent" tabindex="0">Media</span>
+          <ul class="dropdown">
+            <li><a href="https://www.youtube.com/@victorychurchgachibowli2888/videos" target="_blank" rel="noopener noreferrer">Sermon Library</a></li>
+            <li><button type="button" data-modal-open="galleryModal">Photo Gallery</button></li>
+            <li><a href="#online">Watch Online</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <span class="nav-parent" tabindex="0">Connect</span>
+          <ul class="dropdown">
+            <li><button type="button" data-modal-open="visitorModal">New Visitor Form</button></li>
+            <li><button type="button" data-modal-open="prayerModal">Prayer Request</button></li>
+            <li><a href="#prayer">Prayer Meetings</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <span class="nav-parent" tabindex="0">About</span>
+          <ul class="dropdown dropdown-right">
+            <li><a href="#services">Times &amp; Location</a></li>
+            <li><a href="#visit">Plan Your Visit</a></li>
+            <li><a href="#visit">Church Reviews</a></li>
+          </ul>
+        </li>
+        <li><a class="btn-live" href="https://youtube.com/@victorychurchgachibowli2888/live" target="_blank" rel="noopener noreferrer">Live</a></li>
       </ul>
     </div>
   </header>
 
   <section class="hero" id="home">
     <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
-      <source src="assets/church_bg_hd.mp4" type="video/mp4">
       <source src="assets/church_bg.mp4" type="video/mp4">
       <source src="assets/church_bg_fallback.mp4" type="video/mp4">
     </video>
     <div class="container hero-content reveal">
-      <span class="eyebrow">Worship with us this Sunday</span>
-      <h1>Changing lives. Making disciples. Reaching the world.</h1>
+      <h1><span>Changing Lives.</span><span>Making Disciples.</span><span>Reaching the World.</span></h1>
       <p>We gather to worship Jesus, grow in the Word, and build a loving church family in Hyderabad.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#visit">Plan Your Visit</a>
-        <a class="btn btn-soft" href="#services">Service Timings</a>
+        <a class="btn btn-primary" href="#services">Learn More</a>
+        <a class="btn btn-soft" href="#visit">Plan Your Visit</a>
       </div>
-    </div>
-  </section>
-
-  <section class="stats-band">
-    <div class="container stats-grid reveal">
-      <article class="stat">
-        <strong>Sunday Services</strong>
-        <span>Telugu 8:00 AM | Bible Study 10:00 AM | English 11:00 AM</span>
-      </article>
-      <article class="stat">
-        <strong>Sunday Evening</strong>
-        <span>New Believers 5:00 PM | Personal Prayer 5:30 PM | Hindi 6:30 PM</span>
-      </article>
-      <article class="stat">
-        <strong>Mid-Week Prayer</strong>
-        <span>Wednesday at 7:30 PM</span>
-      </article>
-      <article class="stat">
-        <strong>Weekday Prayer</strong>
-        <span>Monday to Saturday, 8:00 AM to 11:00 AM</span>
-      </article>
-    </div>
-  </section>
-
-  <section class="action-ribbon">
-    <div class="container ribbon-links reveal">
-      <a href="https://www.google.com/maps/dir//Victory+Church+Gachibowli+Hyderabad" target="_blank" rel="noopener noreferrer">Get Directions</a>
-      <button type="button" data-modal-open="visitorModal">New Visitor Form</button>
-      <button type="button" data-modal-open="eventsModal">This Month Events</button>
-      <button type="button" data-modal-open="prayerModal">Submit Prayer Request</button>
     </div>
   </section>
 
   <section class="section" id="services">
     <div class="container">
+      <span class="kicker reveal">Join Us</span>
       <h2 class="section-title reveal">Service Times</h2>
       <p class="section-copy reveal">Join us throughout the week for worship, prayer, Bible teaching, and meaningful fellowship.</p>
 
-      <div class="cards-3">
-        <article class="card reveal">
-          <h3>Sunday Services</h3>
-          <div class="agenda-item">
-            <strong>Telugu Service</strong>
-            <span>8:00 AM</span>
-          </div>
-          <div class="agenda-item">
-            <strong>Adult Bible Study</strong>
-            <span>10:00 AM</span>
-          </div>
-          <div class="agenda-item">
-            <strong>English Service</strong>
-            <span>11:00 AM</span>
-          </div>
-          <div class="agenda-item">
-            <strong>New Believers Class</strong>
-            <span>5:00 PM</span>
-          </div>
-          <div class="agenda-item">
-            <strong>Personal Prayer</strong>
-            <span>5:30 PM</span>
-          </div>
-          <div class="agenda-item">
-            <strong>Hindi Service</strong>
-            <span>6:30 PM</span>
-          </div>
-        </article>
-
-        <article class="card reveal">
+      <div class="times-grid reveal">
+        <div class="times-col">
+          <h3>Sunday Morning</h3>
+          <div class="time-row"><strong>8:00 AM</strong><span>Telugu Service</span></div>
+          <div class="time-row"><strong>10:00 AM</strong><span>Adult Bible Study</span></div>
+          <div class="time-row"><strong>11:00 AM</strong><span>English Service</span></div>
+        </div>
+        <div class="times-col">
+          <h3>Sunday Evening</h3>
+          <div class="time-row"><strong>5:00 PM</strong><span>New Believers Class</span></div>
+          <div class="time-row"><strong>5:30 PM</strong><span>Personal Prayer</span></div>
+          <div class="time-row"><strong>6:30 PM</strong><span>Hindi Service</span></div>
+        </div>
+        <div class="times-col">
           <h3>Mid-Week</h3>
-          <div class="agenda-item">
-            <strong>Wednesday Prayer</strong>
-            <span>7:30 PM</span>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <h3>Weekday Prayer and School</h3>
-          <div class="agenda-item">
-            <strong>Weekday Prayer Meetings</strong>
-            <span>Monday to Saturday: 8:00 AM to 11:00 AM</span>
-          </div>
-        </article>
+          <div class="time-row"><strong>Wednesday 7:30 PM</strong><span>Mid-Week Prayer</span></div>
+          <div class="time-row"><strong>Mon &ndash; Sat 8:00 &ndash; 11:00 AM</strong><span>Weekday Prayer Meetings</span></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="media" style="padding-top: 0;">
+  <section class="section section-cream" id="events">
     <div class="container">
-      <h2 class="section-title reveal">Media and Resources</h2>
-      <p class="section-copy reveal">Watch recent messages, view church moments, and stay connected with community life.</p>
+      <span class="kicker reveal">What's Happening</span>
+      <h2 class="section-title reveal">Upcoming Events</h2>
+      <p class="section-copy reveal">Christmas and Thanksgiving services this December. Everyone is welcome.</p>
 
-      <div class="media-grid">
-        <button class="media-link reveal" type="button" data-modal-open="galleryModal" style="text-align:left;">
-          <h4>Photo Gallery</h4>
-          <p>View photos and videos from worship services and special gatherings.</p>
-        </button>
-        <button class="media-link reveal" type="button" data-modal-open="eventsModal" style="text-align:left;">
-          <h4>Upcoming Events</h4>
-          <p>View the latest event schedule and special gatherings.</p>
-        </button>
-        <a class="media-link reveal" href="https://www.youtube.com/@victorychurchgachibowli2888/videos" target="_blank" rel="noopener noreferrer">
-          <h4>Sermon Library</h4>
-          <p>Watch previous messages and Bible teaching archives.</p>
-        </a>
-        <button class="media-link reveal" type="button" data-modal-open="prayerModal" style="text-align:left;">
-          <h4>Prayer Support</h4>
-          <p>Share your request and let the church pray with you.</p>
-        </button>
+      <div class="cards-4">
+        <article class="event-card reveal">
+          <div class="event-card-top"><small>Wed 23 &amp; Thu 24 Dec &middot; 7:30 PM</small><h3>Christmas Meetings</h3></div>
+          <div class="event-card-body">
+            <p>Evening Christmas meetings on both days.</p>
+            <p><strong>Venue:</strong> Church</p>
+          </div>
+        </article>
+        <article class="event-card reveal">
+          <div class="event-card-top"><small>Fri 25 Dec &middot; 10:00 AM</small><h3>Christmas Worship Service</h3></div>
+          <div class="event-card-body">
+            <p>Celebrate Christmas morning with us in worship.</p>
+            <p><strong>Venue:</strong> Church</p>
+          </div>
+        </article>
+        <article class="event-card reveal">
+          <div class="event-card-top"><small>Wed 30 Dec &middot; 7:30 PM</small><h3>Thanksgiving Service</h3></div>
+          <div class="event-card-body">
+            <p>An evening of thanksgiving as we close the year.</p>
+            <p><strong>Venue:</strong> Church</p>
+          </div>
+        </article>
+        <article class="event-card reveal">
+          <div class="event-card-top"><small>Thu 31 Dec &middot; 7:30 PM &ndash; 1:00 AM</small><h3>Thanksgiving Night</h3></div>
+          <div class="event-card-body">
+            <p>Give thanks together and step into the new year.</p>
+            <p><strong>Venue:</strong> Church</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="feature-banner reveal">
+        <div class="feature-date"><strong>1</strong><span>JAN</span></div>
+        <div>
+          <h3>New Year Worship Service</h3>
+          <p>Friday, 1 January 2027 at 10:00 AM at church. Start the year in worship with us.</p>
+        </div>
+        <button class="btn btn-soft" type="button" data-modal-open="eventsModal">All Events</button>
       </div>
     </div>
   </section>
 
-  <section class="section online-hub" id="online">
+  <section class="section section-navy" id="prayer">
+    <div class="container prayer-wrap">
+      <div class="reveal">
+        <span class="kicker">Prayer</span>
+        <h2 class="section-title">Come and Pray With Us</h2>
+        <p class="section-copy">Prayer is the heartbeat of our church. Join a prayer meeting, or send us your request and we will pray with you.</p>
+        <button class="btn btn-primary" type="button" data-modal-open="prayerModal">Submit Prayer Request</button>
+      </div>
+      <div class="prayer-times reveal">
+        <div class="prayer-time"><small>Monday &ndash; Saturday</small><strong>8:00 AM &ndash; 11:00 AM</strong><span>Weekday Prayer Meetings</span></div>
+        <div class="prayer-time"><small>Wednesday</small><strong>7:30 PM</strong><span>Mid-Week Prayer</span></div>
+        <div class="prayer-time"><small>Sunday</small><strong>5:30 PM</strong><span>Personal Prayer</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="online">
     <div class="container">
-      <div class="online-card reveal">
-        <h3>Watch Online</h3>
-        <p>If you cannot attend in person, join worship online and stay connected from anywhere.</p>
-        <div class="online-actions">
+      <div class="stream-box reveal">
+        <span class="kicker">Watch Online</span>
+        <h2 class="section-title">In Person and Streamed Online</h2>
+        <p class="section-copy">If you cannot attend in person, join worship online and stay connected from anywhere.</p>
+        <div class="hero-actions">
           <a class="btn btn-primary" href="https://youtube.com/@victorychurchgachibowli2888/live" target="_blank" rel="noopener noreferrer">Join Live Service</a>
-          <a class="btn btn-soft" href="https://youtube.com/@victorychurchgachibowli2888?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe for Updates</a>
+          <a class="btn btn-dark" href="https://youtube.com/@victorychurchgachibowli2888?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe for Updates</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="visit" style="padding-top: 0;">
-    <div class="container two-col">
-      <article class="card reveal">
-        <h2 class="section-title" style="font-size:2rem;">Plan Your Visit</h2>
-        <p class="section-copy" style="margin-bottom:0.9rem;">Victory Church Gachibowli welcomes families, students, and professionals from across Hyderabad.</p>
-        <p><strong>Address</strong><br>Ideal Square Building,<br>3rd Floor Above Westside Shoppingmall, Gachibowli,<br>Hyderabad, Telangana 500032</p>
-        <iframe class="map-frame" src="https://maps.google.com/maps?q=Victory%20Church%20Gachibowli%20Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        <a class="btn btn-primary" href="https://www.google.com/maps/dir//Victory+Church+Gachibowli+Hyderabad" target="_blank" rel="noopener noreferrer" style="width:100%;">Open Directions</a>
-      </article>
-
-      <article class="card reveal">
-        <h3>Church Reviews</h3>
-        <div class="reviews">
-          <div class="review">
-            <p>"Nice church to worship, heart touching spiritual sermons, ambience is good and well maintained."</p>
-            <span>5/5 - Yash (Gachibowli)</span>
-          </div>
-          <div class="review">
-            <p>"Excellent worship and peaceful atmosphere. Truly feel blessed every Sunday."</p>
-            <span>5/5 - Sandeep (Hyderabad)</span>
-          </div>
-          <div class="review">
-            <p>"Warm fellowship, strong Bible teaching, and meaningful prayer support."</p>
-            <span>5/5 - Community Member</span>
-          </div>
-        </div>
-        <a class="btn btn-primary" href="https://www.google.com/maps/place/Victory+Church/@17.4421039,78.3590724,17z/data=!4m8!3m7!1s0x3bcb9395ba2b6ecb:0x5124b828b886f9a5!8m2!3d17.4421039!4d78.3590724!9m1!1b1!16s%2Fg%2F1264728bp" target="_blank" rel="noopener noreferrer" style="margin-top:1rem; width:100%;">View and Write Reviews</a>
-      </article>
+  <section class="address-band">
+    <div class="container reveal">
+      <small>Find Us</small>
+      <p>Ideal Square Building, 3rd Floor, Above Westside Shopping Mall,<br>Gachibowli, Hyderabad, Telangana 500032</p>
     </div>
+  </section>
+
+  <section class="section section-cream" id="visit">
+    <div class="container">
+      <span class="kicker reveal">Plan Your Visit</span>
+      <h2 class="section-title reveal">We'd Love to Meet You</h2>
+      <p class="section-copy reveal">Victory Church Gachibowli welcomes families, students, and professionals from across Hyderabad.</p>
+
+      <div class="visit-grid">
+        <iframe class="map-frame reveal" title="Map to Victory Church Gachibowli" src="https://maps.google.com/maps?q=Victory%20Church%20Gachibowli%20Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="visit-side reveal">
+          <h3>What People Say</h3>
+          <div class="reviews">
+            <div class="review">
+              <p>"Nice church to worship, heart touching spiritual sermons, ambience is good and well maintained."</p>
+              <span>5/5 - Yash (Gachibowli)</span>
+            </div>
+            <div class="review">
+              <p>"Excellent worship and peaceful atmosphere. Truly feel blessed every Sunday."</p>
+              <span>5/5 - Sandeep (Hyderabad)</span>
+            </div>
+            <div class="review">
+              <p>"Warm fellowship, strong Bible teaching, and meaningful prayer support."</p>
+              <span>5/5 - Community Member</span>
+            </div>
+          </div>
+          <a class="btn btn-primary" href="https://www.google.com/maps/dir//Victory+Church+Gachibowli+Hyderabad" target="_blank" rel="noopener noreferrer">Get Directions</a>
+          <a class="btn btn-dark" href="https://www.google.com/maps/place/Victory+Church/@17.4421039,78.3590724,17z/data=!4m8!3m7!1s0x3bcb9395ba2b6ecb:0x5124b828b886f9a5!8m2!3d17.4421039!4d78.3590724!9m1!1b1!16s%2Fg%2F1264728bp" target="_blank" rel="noopener noreferrer">View and Write Reviews</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tiles">
+    <a class="tile" href="#services"><small>Visit</small><h3>Times &amp; Location</h3><span>Learn More &rarr;</span></a>
+    <button class="tile" type="button" data-modal-open="visitorModal"><small>New Here?</small><h3>New Visitor Form</h3><span>Fill the Form &rarr;</span></button>
+    <a class="tile" href="https://www.youtube.com/@victorychurchgachibowli2888/videos" target="_blank" rel="noopener noreferrer"><small>Media</small><h3>Sermon Library</h3><span>Watch Now &rarr;</span></a>
+    <button class="tile" type="button" data-modal-open="galleryModal"><small>Moments</small><h3>Photo Gallery</h3><span>View Photos &rarr;</span></button>
   </section>
 
   <footer class="footer">
-    <div class="container footer-grid">
-      <div>
-        <h3>Victory Church Gachibowli</h3>
-        <p>Worship with us in person or online as we pursue Gospel-centered preaching, discipleship, and prayer.</p>
-        <div class="socials">
-          <a href="https://wa.me/918688607138" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a href="https://www.instagram.com/victorychurch.gachibowli" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Victory Church Gachibowli</h3>
+          <p>Worship with us in person or online as we pursue Gospel-centered preaching, discipleship, and prayer.</p>
+          <div class="socials">
+            <a href="https://wa.me/918688607138" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://www.instagram.com/victorychurch.gachibowli" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.youtube.com/@victorychurchgachibowli2888" target="_blank" rel="noopener noreferrer">YouTube</a>
+          </div>
+        </div>
+        <div>
+          <h4>Address</h4>
+          <p>Ideal Square Building, 3rd Floor,<br>Above Westside Shopping Mall,<br>Gachibowli, Hyderabad,<br>Telangana 500032</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#services">Service Times</a></li>
+            <li><a href="#events">Upcoming Events</a></li>
+            <li><button type="button" data-modal-open="prayerModal">Prayer Request</button></li>
+            <li><a href="#online">Watch Online</a></li>
+          </ul>
         </div>
       </div>
-      <div>
-        <p>Copyright 2026 Victory Church Gachibowli. All rights reserved.</p>
-        <p>500032 Hyderabad, Telangana, India</p>
-      </div>
+      <div class="footer-bottom">Copyright 2026 Victory Church Gachibowli. All rights reserved.</div>
     </div>
   </footer>
+
 
   <div class="modal-overlay" id="galleryModal" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
@@ -1262,40 +820,15 @@
       </div>
       <div class="modal-body">
         <div id="galleryGrid" class="gallery-grid"></div>
-        <p id="galleryEmpty" class="gallery-empty hidden">No gallery media available yet. Add public Google Drive file links in admin mode.</p>
+        <p id="galleryEmpty" class="gallery-empty hidden">No photos or videos yet. Please check back soon.</p>
 
-        <div class="gallery-admin-dock">
-          <div class="gallery-admin-head">
-            <div>
-              <h4>Gallery Management</h4>
-            </div>
-            <button class="btn btn-soft hidden" id="galleryAdminLogout" type="button">Logout</button>
+        <div id="googlePhotos" class="google-photos hidden">
+          <div class="google-photos-head">
+            <h3>Photos from Google Maps</h3>
+            <a id="googlePhotosMore" href="https://www.google.com/maps/place/Victory+Church/@17.4421039,78.3590724,17z" target="_blank" rel="noopener noreferrer">See all on Google Maps</a>
           </div>
-
-          <div id="galleryAdminArea" class="hidden">
-            <form id="galleryAdminLogin" class="gallery-admin-form" autocomplete="off">
-              <input type="text" id="adminUsername" placeholder="Admin username" required>
-              <input type="password" id="adminPassword" placeholder="Admin password" required>
-              <button class="btn btn-primary full" type="submit">Verify Credentials</button>
-            </form>
-
-            <div id="galleryAdminControls" class="hidden">
-              <form id="galleryAddForm" class="gallery-admin-form" autocomplete="off">
-                <select id="galleryItemType" required>
-                  <option value="photo">Photo</option>
-                  <option value="video">Video</option>
-                </select>
-                <input type="url" id="galleryItemUrl" placeholder="Google Drive file link or direct media URL" required>
-                <input class="full" type="text" id="galleryItemCaption" placeholder="Caption (optional)">
-                <button class="btn btn-primary full" type="submit">Add to Gallery</button>
-              </form>
-            </div>
-          </div>
-
-          <div class="gallery-manage-row">
-            <button id="galleryManageButton" class="gallery-admin-toggle" type="button">Manage Gallery</button>
-            <button id="galleryLogoutQuick" class="gallery-admin-toggle hidden" type="button">Logout</button>
-          </div>
+          <div id="googlePhotosGrid" class="gallery-grid"></div>
+          <p class="google-credit">Photos provided by Google Maps. Each photo is credited to the person who took it.</p>
         </div>
       </div>
     </div>
@@ -1316,80 +849,48 @@
   <div class="modal-overlay" id="eventsModal" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="eventsModalTitle">
       <div class="modal-head">
-        <h2 id="eventsModalTitle">October 2026 Events</h2>
+        <h2 id="eventsModalTitle">December 2026 Events</h2>
         <button class="close-modal" type="button" aria-label="Close" data-modal-close>&times;</button>
       </div>
       <div class="modal-body">
         <div class="event-list">
           <article class="event-item">
-            <div class="event-date"><strong>3</strong><span>OCT</span></div>
+            <div class="event-date"><strong>23-24</strong><span>DEC</span></div>
             <div>
-              <h4>Chosen Series Movie</h4>
-              <p><strong>Venue:</strong> Church<br><strong>Time:</strong> 7:00 PM (Evening)<br>Enjoy a meaningful movie night together as part of the church gathering.</p>
+              <h4>Christmas Meetings</h4>
+              <p><strong>Venue:</strong> Church<br><strong>Time:</strong> 7:30 PM (Evening)<br>Evening Christmas meetings on 23 and 24 December.</p>
             </div>
           </article>
 
           <article class="event-item">
-            <div class="event-date"><strong>3</strong><span>OCT</span></div>
+            <div class="event-date"><strong>25</strong><span>DEC</span></div>
             <div>
-              <h4>Serious Men's Class</h4>
-              <p><strong>Venue:</strong> Church<br><strong>Time:</strong> 9:00 AM (Morning)<br>A focused men's class for discipleship and spiritual growth.</p>
+              <h4>Christmas Worship Service</h4>
+              <p><strong>Venue:</strong> Church<br><strong>Time:</strong> 10:00 AM (Morning)<br>Celebrate Christmas morning with us in worship.</p>
             </div>
           </article>
 
           <article class="event-item">
-            <div class="event-date"><strong>9</strong><span>OCT</span></div>
+            <div class="event-date"><strong>30</strong><span>DEC</span></div>
             <div>
-              <h4>Men's Discipleship</h4>
-              <p><strong>Speaker:</strong> Pastor Sam<br><strong>Venue:</strong> Church<br><strong>Time:</strong> 7:30 PM (Evening)<br>Grow together in faith through Bible-based discipleship.</p>
+              <h4>Thanksgiving Service</h4>
+              <p><strong>Venue:</strong> Church<br><strong>Time:</strong> 7:30 PM (Evening)<br>An evening of thanksgiving as we close the year.</p>
             </div>
           </article>
 
           <article class="event-item">
-            <div class="event-date"><strong>10</strong><span>OCT</span></div>
+            <div class="event-date"><strong>31</strong><span>DEC</span></div>
             <div>
-              <h4>Women's Fellowship</h4>
-              <p><strong>Venue:</strong> Ella<br><strong>Time:</strong> 8:00 AM (Morning)<br>A time of prayer, encouragement, and fellowship for women.</p>
+              <h4>Thanksgiving Night</h4>
+              <p><strong>Venue:</strong> Church<br><strong>Time:</strong> 7:30 PM to 1:00 AM<br>Give thanks together and step into the new year.</p>
             </div>
           </article>
 
           <article class="event-item">
-            <div class="event-date"><strong>16</strong><span>OCT</span></div>
+            <div class="event-date"><strong>1</strong><span>JAN</span></div>
             <div>
-              <h4>Youth Meeting</h4>
-              <p><strong>Venue:</strong> Church<br><strong>Time:</strong> 7:30 PM (Evening)<br>Encouraging worship, prayer, and fellowship for our youth.</p>
-            </div>
-          </article>
-
-          <article class="event-item">
-            <div class="event-date"><strong>17</strong><span>OCT</span></div>
-            <div>
-              <h4>Serious Men's Class</h4>
-              <p><strong>Venue:</strong> Ella<br><strong>Time:</strong> 8:00 AM (Morning)<br>Another early morning discipleship gathering for men.</p>
-            </div>
-          </article>
-
-          <article class="event-item">
-            <div class="event-date"><strong>17</strong><span>OCT</span></div>
-            <div>
-              <h4>Karaoke Night</h4>
-              <p><strong>Venue:</strong> Church<br><strong>Time:</strong> 7:00 PM (Evening)<br>A joyful time of music, worship, and fellowship.</p>
-            </div>
-          </article>
-
-          <article class="event-item">
-            <div class="event-date"><strong>23-24</strong><span>OCT</span></div>
-            <div>
-              <h4>Revival Meetings</h4>
-              <p><strong>Venue:</strong> TNGOS Colony<br><strong>Time:</strong> 7:00 PM (Evening)<br>Join us for revival meetings on both dates at TNGOS.</p>
-            </div>
-          </article>
-
-          <article class="event-item">
-            <div class="event-date"><strong>30</strong><span>OCT</span></div>
-            <div>
-              <h4>Home Bible Study</h4>
-              <p><strong>Venue:</strong> Nearby areas: Gachibowli, Sudharshan Nagar, Vattenagulapally, and Doyens<br><strong>Time:</strong> 7:30 PM (Evening)<br>Meet in home groups for Bible study, prayer, and fellowship.</p>
+              <h4>New Year Worship Service</h4>
+              <p><strong>Venue:</strong> Church<br><strong>Time:</strong> 10:00 AM (Morning)<br>Start 2027 in worship with us.</p>
             </div>
           </article>
         </div>
@@ -1414,35 +915,114 @@
     const mainNav = document.getElementById("mainNav");
     const navLinks = mainNav.querySelectorAll("a, button");
 
-    const galleryStorageKey = "vch_gallery_items_v1";
-    const adminUserHash = "2b109149a48d9363919c13f3df24333fe879870b0f9404cf3a6fbe585aa185e4";
-    const adminPasswordHash = "d52bdba3a935bf7fc0e508159506d6c9813569b938c6c4dc62db1994ad87b9cf";
-
     const galleryGrid = document.getElementById("galleryGrid");
     const galleryEmpty = document.getElementById("galleryEmpty");
-    const galleryAdminArea = document.getElementById("galleryAdminArea");
-    const galleryManageButton = document.getElementById("galleryManageButton");
-    const galleryLogoutQuick = document.getElementById("galleryLogoutQuick");
-    const galleryAdminLogin = document.getElementById("galleryAdminLogin");
-    const galleryAdminControls = document.getElementById("galleryAdminControls");
-    const galleryAddForm = document.getElementById("galleryAddForm");
-    const galleryAdminLogout = document.getElementById("galleryAdminLogout");
 
-    let galleryItems = loadGalleryItems();
-    let isGalleryAdmin = false;
+    // ---------- Google Maps photos (Places API) ----------
+    // Paste your Google Maps API key and the church's Place ID here. See README "Google Maps photos".
+    // Leave either empty to hide the Google photos section.
+    const GOOGLE_MAPS_API_KEY = "";
+    const GOOGLE_PLACE_ID = "";
+    const GOOGLE_MAX_PHOTOS = 10;
 
-    function loadGalleryItems() {
+    const googlePhotos = document.getElementById("googlePhotos");
+    const googlePhotosGrid = document.getElementById("googlePhotosGrid");
+    const googlePhotosMore = document.getElementById("googlePhotosMore");
+    let googlePhotosRequested = false;
+
+    function loadGoogleMapsScript() {
+      if (window.google && window.google.maps && window.google.maps.importLibrary) return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        window.__vcgMapsReady = () => resolve();
+        const script = document.createElement("script");
+        script.src = "https://maps.googleapis.com/maps/api/js?key=" + encodeURIComponent(GOOGLE_MAPS_API_KEY) +
+          "&v=weekly&loading=async&callback=__vcgMapsReady";
+        script.async = true;
+        script.onerror = () => reject(new Error("Google Maps script failed to load"));
+        document.head.appendChild(script);
+      });
+    }
+
+    // Runs once per page visit, only when the gallery is opened, to keep API usage low.
+    async function loadGooglePhotos() {
+      if (googlePhotosRequested || !GOOGLE_MAPS_API_KEY || !GOOGLE_PLACE_ID) return;
+      googlePhotosRequested = true;
       try {
-        const raw = localStorage.getItem(galleryStorageKey);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return [];
+        await loadGoogleMapsScript();
+        const { Place } = await google.maps.importLibrary("places");
+        const place = new Place({ id: GOOGLE_PLACE_ID });
+        await place.fetchFields({ fields: ["photos", "googleMapsURI"] });
+
+        const photos = (place.photos || []).slice(0, GOOGLE_MAX_PHOTOS);
+        if (!photos.length) return;
+
+        googlePhotosGrid.innerHTML = "";
+        photos.forEach((photo) => {
+          const card = document.createElement("article");
+          card.className = "gallery-item";
+
+          const mediaWrap = document.createElement("div");
+          mediaWrap.className = "gallery-media";
+          const image = document.createElement("img");
+          image.src = photo.getURI({ maxWidth: 800, maxHeight: 600 });
+          image.alt = "Photo of Victory Church Gachibowli from Google Maps";
+          image.loading = "lazy";
+          mediaWrap.appendChild(image);
+
+          const meta = document.createElement("div");
+          meta.className = "gallery-meta";
+          const credit = document.createElement("p");
+          credit.className = "google-attrib";
+          credit.append("Photo: ");
+          (photo.authorAttributions || []).forEach((author, i) => {
+            if (i > 0) credit.append(", ");
+            if (author.uri) {
+              const link = document.createElement("a");
+              link.href = author.uri;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.textContent = author.displayName || "Google Maps user";
+              credit.appendChild(link);
+            } else {
+              credit.append(author.displayName || "Google Maps user");
+            }
+          });
+          meta.appendChild(credit);
+
+          card.appendChild(mediaWrap);
+          card.appendChild(meta);
+          googlePhotosGrid.appendChild(card);
+        });
+
+        if (place.googleMapsURI) googlePhotosMore.href = place.googleMapsURI;
+        googlePhotos.classList.remove("hidden");
+        if (galleryLoaded && !galleryItems.length) galleryEmpty.classList.add("hidden");
+      } catch (error) {
+        googlePhotosRequested = false;
+        console.warn("Google photos could not be loaded:", error);
       }
     }
 
-    function saveGalleryItems() {
-      localStorage.setItem(galleryStorageKey, JSON.stringify(galleryItems));
+    // Gallery items come from gallery.json in the repo. Edit that file on GitHub to add or remove items.
+    let galleryItems = [];
+    let galleryLoaded = false;
+
+    async function loadGalleryItems() {
+      if (galleryLoaded) return;
+      galleryEmpty.textContent = "Loading gallery...";
+      galleryEmpty.classList.remove("hidden");
+      try {
+        const response = await fetch("gallery.json", { cache: "no-cache" });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const parsed = await response.json();
+        galleryItems = Array.isArray(parsed) ? parsed.filter((item) => item && typeof item.url === "string" && item.url.trim()) : [];
+        galleryLoaded = true;
+        galleryEmpty.textContent = "No photos or videos yet. Please check back soon.";
+      } catch {
+        galleryItems = [];
+        galleryEmpty.textContent = "The gallery could not be loaded right now. Please try again later.";
+      }
+      renderGallery();
     }
 
     function getDriveFileId(inputUrl) {
@@ -1452,8 +1032,6 @@
       if (byPath) return byPath[1];
       const byOpenId = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
       if (byOpenId) return byOpenId[1];
-      const byUc = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (byUc) return byUc[1];
       return "";
     }
 
@@ -1465,41 +1043,21 @@
       return `https://drive.google.com/file/d/${fileId}/preview`;
     }
 
-    function syncGalleryAdminUI() {
-      galleryAdminControls.classList.toggle("hidden", !isGalleryAdmin);
-      galleryAdminLogin.classList.toggle("hidden", isGalleryAdmin);
-      galleryAdminLogout.classList.toggle("hidden", !isGalleryAdmin);
-      galleryLogoutQuick.classList.toggle("hidden", !isGalleryAdmin);
-      if (isGalleryAdmin) {
-        galleryAdminArea.classList.remove("hidden");
-      }
-    }
-
-    function resetGalleryAdminState() {
-      isGalleryAdmin = false;
-      galleryAdminLogin.reset();
-      galleryAdminArea.classList.add("hidden");
-      syncGalleryAdminUI();
-      renderGallery();
-    }
-
     function isDriveFolderUrl(inputUrl) {
       return /drive\.google\.com\/(drive\/folders|folders)\//.test(inputUrl);
-    }
-
-    function isLikelyDirectMediaUrl(inputUrl) {
-      return /\.(jpg|jpeg|png|webp|gif|mp4|webm|ogg)(\?|$)/i.test(inputUrl);
     }
 
     function renderGallery() {
       galleryGrid.innerHTML = "";
       if (!galleryItems.length) {
-        galleryEmpty.classList.remove("hidden");
+        // Hide the "no photos" note when Google photos are showing.
+        const googleShowing = !googlePhotos.classList.contains("hidden");
+        galleryEmpty.classList.toggle("hidden", galleryLoaded && googleShowing);
         return;
       }
 
       galleryEmpty.classList.add("hidden");
-      galleryItems.forEach((item, index) => {
+      galleryItems.forEach((item) => {
         const card = document.createElement("article");
         card.className = "gallery-item";
 
@@ -1558,25 +1116,10 @@
         openLink.className = "gallery-open-link";
         meta.appendChild(openLink);
 
-        if (isGalleryAdmin) {
-          const deleteBtn = document.createElement("button");
-          deleteBtn.type = "button";
-          deleteBtn.className = "gallery-delete";
-          deleteBtn.textContent = "Delete";
-          deleteBtn.dataset.index = String(index);
-          meta.appendChild(deleteBtn);
-        }
-
         card.appendChild(mediaWrap);
         card.appendChild(meta);
         galleryGrid.appendChild(card);
       });
-    }
-
-    async function sha256Hex(input) {
-      const bytes = new TextEncoder().encode(input);
-      const digest = await crypto.subtle.digest("SHA-256", bytes);
-      return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
     }
 
     menuToggle.addEventListener("click", () => {
@@ -1587,118 +1130,11 @@
 
     navLinks.forEach((item) => {
       item.addEventListener("click", () => {
-        if (window.innerWidth <= 860) {
+        if (window.innerWidth <= 920) {
           mainNav.classList.remove("open");
           menuToggle.setAttribute("aria-expanded", "false");
         }
       });
-    });
-
-    galleryAdminLogin.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const usernameInput = document.getElementById("adminUsername");
-      const passwordInput = document.getElementById("adminPassword");
-      const username = usernameInput.value.trim();
-      const password = passwordInput.value;
-
-      const userHash = await sha256Hex(username);
-      const passHash = await sha256Hex(password);
-
-      if (userHash === adminUserHash && passHash === adminPasswordHash) {
-        isGalleryAdmin = true;
-        galleryAdminArea.classList.remove("hidden");
-        galleryAdminLogin.reset();
-        alert("Admin login successful.");
-        syncGalleryAdminUI();
-        renderGallery();
-        return;
-      }
-
-      alert("Invalid admin credentials.");
-      galleryAdminArea.classList.remove("hidden");
-      passwordInput.value = "";
-      passwordInput.focus();
-    });
-
-    galleryAdminLogout.addEventListener("click", () => {
-      resetGalleryAdminState();
-    });
-
-    galleryLogoutQuick.addEventListener("click", () => {
-      resetGalleryAdminState();
-    });
-
-    galleryManageButton.addEventListener("click", () => {
-      if (isGalleryAdmin) {
-        galleryAdminArea.classList.remove("hidden");
-        const linkInput = document.getElementById("galleryItemUrl");
-        if (linkInput) linkInput.focus();
-        return;
-      }
-
-      const isHidden = galleryAdminArea.classList.contains("hidden");
-      if (isHidden) {
-        galleryAdminArea.classList.remove("hidden");
-        document.getElementById("adminUsername").focus();
-      } else {
-        galleryAdminArea.classList.add("hidden");
-      }
-    });
-
-    ["adminUsername", "adminPassword"].forEach((id) => {
-      const field = document.getElementById(id);
-      if (!field) return;
-      field.addEventListener("keydown", (event) => {
-        if (event.key !== "Enter") return;
-        event.preventDefault();
-        const submitButton = document.querySelector("#galleryAdminLogin button[type='submit']");
-        if (submitButton instanceof HTMLElement) {
-          submitButton.click();
-        }
-      });
-    });
-
-    galleryAddForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!isGalleryAdmin) return;
-
-      const type = document.getElementById("galleryItemType").value;
-      const url = document.getElementById("galleryItemUrl").value.trim();
-      const caption = document.getElementById("galleryItemCaption").value.trim();
-
-      if (!url) return;
-
-      const driveId = getDriveFileId(url);
-      const driveFolder = isDriveFolderUrl(url);
-      const validDirect = isLikelyDirectMediaUrl(url);
-
-      if (driveFolder) {
-        alert("Please use Google Drive file links, not folder links.");
-        return;
-      }
-
-      if (!driveId && !validDirect) {
-        alert("Use a Google Drive file link or a direct media URL ending with image/video extension.");
-        return;
-      }
-
-      galleryItems.unshift({ type, url, caption });
-      saveGalleryItems();
-      galleryAddForm.reset();
-      renderGallery();
-    });
-
-    galleryGrid.addEventListener("click", (event) => {
-      const target = event.target;
-      if (!(target instanceof HTMLElement) || !target.classList.contains("gallery-delete")) return;
-      if (!isGalleryAdmin) return;
-
-      const index = Number(target.dataset.index);
-      if (Number.isNaN(index) || index < 0 || index >= galleryItems.length) return;
-
-      galleryItems.splice(index, 1);
-      saveGalleryItems();
-      renderGallery();
     });
 
     const modalOpenButtons = document.querySelectorAll("[data-modal-open]");
@@ -1717,9 +1153,8 @@
         const modalId = button.getAttribute("data-modal-open");
         setModalState(modalId, true);
         if (modalId === "galleryModal") {
-          resetGalleryAdminState();
-          syncGalleryAdminUI();
-          renderGallery();
+          loadGalleryItems();
+          loadGooglePhotos();
         }
       });
     });
@@ -1729,9 +1164,6 @@
         const parentModal = button.closest(".modal-overlay");
         if (!parentModal) return;
         setModalState(parentModal.id, false);
-        if (parentModal.id === "galleryModal") {
-          resetGalleryAdminState();
-        }
       });
     });
 
@@ -1739,9 +1171,6 @@
       overlay.addEventListener("click", (event) => {
         if (event.target === overlay) {
           setModalState(overlay.id, false);
-          if (overlay.id === "galleryModal") {
-            resetGalleryAdminState();
-          }
         }
       });
     });
@@ -1750,9 +1179,6 @@
       if (event.key !== "Escape") return;
       document.querySelectorAll(".modal-overlay.open").forEach((overlay) => {
         setModalState(overlay.id, false);
-        if (overlay.id === "galleryModal") {
-          resetGalleryAdminState();
-        }
       });
     });
 
@@ -1768,8 +1194,6 @@
       { threshold: 0.15 }
     );
 
-    syncGalleryAdminUI();
-    renderGallery();
     document.querySelectorAll(".reveal").forEach((item) => observer.observe(item));
   </script>
 </body>
